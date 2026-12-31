@@ -3,11 +3,19 @@
 declare(strict_types=1);
 
 /**
- * PHPStan bootstrap, named in phpstan.neon's `bootstrapFiles`.
+ * PHPStan bootstrap shim — referenced from phpstan.neon's `bootstrapFiles`.
  *
- * Local modules (`src/modules/<Name>/src`) get their PSR-4 mappings in a build
- * phase of the runtime, which PHPStan never runs. Without this file it takes
- * every class of your modules for an unknown one.
+ * Registers PSR-4 mappings for local modules (`src/modules/<Name>/src`) on the
+ * live Composer ClassLoader, so PHPStan can resolve your own module classes.
+ *
+ * The runtime does this through the LocalModuleAutoloadPhase build phase.
+ * PHPStan never runs build phases, so without this hook every reference to a
+ * class in one of your modules analyses as an unknown class.
+ *
+ * The guard makes it a no-op on an installation whose semitexa/core predates
+ * LocalModuleAutoloadRegistrar. Idempotent: addPsr4 merges directories.
  */
 
-\Semitexa\Core\Boot\LocalModuleAutoloadRegistrar::register();
+if (class_exists(\Semitexa\Core\Boot\LocalModuleAutoloadRegistrar::class)) {
+    \Semitexa\Core\Boot\LocalModuleAutoloadRegistrar::register();
+}

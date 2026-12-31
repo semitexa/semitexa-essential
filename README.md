@@ -53,7 +53,7 @@ A project that grew into Ultimate can say so: in `composer.json`, set `extra.sem
 
 ## Settings
 
-The installer writes what makes the project light into `.env.essential` and into `.env`: SQLite, no NATS, one server process, small shared tables (they take 40 MB less than the defaults). `.env` is not committed, `.env.essential` is: where a clone of the project has no `.env`, the first `bin/semitexa` command makes it from `.env.essential`.
+The installer writes what makes the project light into `.env.essential` and into `.env`: SQLite, no NATS, one server process, small shared tables (they take 40 MB less than the defaults), the site in an image without imagick and the tools of a developer (5 MB less), and no worker process that waits for the schedule (50 MB less: what is due is looked at once a minute). It also limits the memory of the site, the worker and a command, each in containers of its own, so one site does not take it from the others on the server. `.env` is not committed, `.env.essential` is: where a clone of the project has no `.env`, the first `bin/semitexa` command makes it from `.env.essential`.
 
 MySQL instead of SQLite: set `DB_DRIVER=mysql` and the `DB_*` settings in `.env`. The site's code does not change; its data has to be copied over.
 
