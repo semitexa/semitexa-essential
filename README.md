@@ -49,13 +49,11 @@ For development it also has PHPUnit, PHPStan and `semitexa/testing`: `bin/semite
 
 Composer runs in the container: `bin/semitexa sh -c 'composer require semitexa/media'`. After adding a package: `bin/semitexa orm:sync`, then `bin/semitexa server:restart`.
 
-Before `semitexa/media` or `semitexa/cms`, take the line `PHP_INI_SCAN_DIR=…` out of `.env` and `.env.essential` and run `bin/semitexa server:restart`: the light set starts PHP without imagick, which resizes the pictures, and Composer refuses the package without it.
-
 A project that grew into Ultimate can say so: in `composer.json`, set `extra.semitexa.skeleton` to `semitexa/ultimate`, and `bin/semitexa update` tells about new packages of that set.
 
 ## Settings
 
-The installer writes what makes the project light into `.env.essential` and into `.env`: SQLite, no NATS, one server process, small shared tables (they take 40 MB less than the defaults), PHP without imagick (5 MB less), and no worker process that waits for the schedule (50 MB less: what is due is looked at once a minute). `.env` is not committed, `.env.essential` is: where a clone of the project has no `.env`, the first `bin/semitexa` command makes it from `.env.essential`.
+The installer writes what makes the project light into `.env.essential` and into `.env`: SQLite, no NATS, one server process, small shared tables (they take 40 MB less than the defaults), the site in an image without imagick and the tools of a developer (5 MB less), and no worker process that waits for the schedule (50 MB less: what is due is looked at once a minute). It also limits the memory of the site, the worker and a command, each in containers of its own, so one site does not take it from the others on the server. `.env` is not committed, `.env.essential` is: where a clone of the project has no `.env`, the first `bin/semitexa` command makes it from `.env.essential`.
 
 MySQL instead of SQLite: set `DB_DRIVER=mysql` and the `DB_*` settings in `.env`. The site's code does not change; its data has to be copied over.
 
