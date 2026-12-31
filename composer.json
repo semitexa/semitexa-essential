@@ -14,21 +14,21 @@
     },
     "require": {
         "php": "^8.4",
-        "semitexa/core": "2026.12.31.0130",
-        "semitexa/orm": "2026.12.31.0130",
-        "semitexa/ssr": "2026.12.30.0435",
+        "semitexa/core": "2026.12.31.2212",
+        "semitexa/orm": "2026.12.31.2212",
+        "semitexa/ssr": "2026.12.31.2212",
         "semitexa/theme": "2026.12.22.1750",
         "semitexa/locale": "2026.12.31.0130",
         "semitexa/tenancy": "2026.12.30.0435",
-        "semitexa/scheduler": "2026.12.22.1750",
+        "semitexa/scheduler": "2026.12.31.2212",
         "semitexa/platform-settings": "2026.12.31.0130",
-        "semitexa/update": "2026.12.30.0435",
-        "semitexa/installer": "2026.12.31.0130"
+        "semitexa/update": "2026.12.31.2212",
+        "semitexa/installer": "2026.12.31.2212"
     },
     "require-dev": {
         "phpstan/phpstan": "2.1.40",
         "phpunit/phpunit": "^10.5",
-        "semitexa/testing": "2026.12.31.0130"
+        "semitexa/testing": "2026.12.31.2212"
     },
     "suggest": {
         "semitexa/cms": "An admin where the site's owner edits the pages (brings semitexa/os, semitexa/platform-ui and semitexa/media)",
