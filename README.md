@@ -32,7 +32,7 @@ The page at `/` is the module `src/modules/Welcome/`. Change it, or put a module
 | `semitexa/locale`, `semitexa/tenancy`, `semitexa/scheduler`, `semitexa/platform-settings` | `semitexa/ssr` requires them |
 | `semitexa/update`, `semitexa/installer` | `bin/semitexa update` and the project's own files |
 
-For development it also has PHPUnit, PHPStan and `semitexa/testing`: `bin/semitexa test:run`, `composer phpstan`.
+For development it also has PHPUnit, PHPStan and `semitexa/testing`: `bin/semitexa test:run`, `bin/semitexa sh -c 'composer phpstan'`.
 
 ## When a site needs more
 
@@ -47,13 +47,13 @@ For development it also has PHPUnit, PHPStan and `semitexa/testing`: `bin/semite
 
 `semitexa/cms` is the heavy one: it brings 17 packages and, measured on one site, 18 MB of memory at rest. A site that needs it gains little from starting here.
 
-Composer runs in the container: `bin/semitexa sh`, then the command. After adding a package: `bin/semitexa orm:sync`, then `bin/semitexa server:restart`.
+Composer runs in the container: `bin/semitexa sh -c 'composer require semitexa/media'`. After adding a package: `bin/semitexa orm:sync`, then `bin/semitexa server:restart`.
 
 A project that grew into Ultimate can say so: in `composer.json`, set `extra.semitexa.skeleton` to `semitexa/ultimate`, and `bin/semitexa update` tells about new packages of that set.
 
 ## Settings
 
-The installer writes what makes the project light into `.env.essential` and into `.env`: SQLite, no NATS, one server process, small shared tables (they take 40 MB less than the defaults). `.env` is not committed, `.env.essential` is: where a clone of the project has no `.env`, the first `bin/semitexa server:start` makes it from `.env.essential`.
+The installer writes what makes the project light into `.env.essential` and into `.env`: SQLite, no NATS, one server process, small shared tables (they take 40 MB less than the defaults). `.env` is not committed, `.env.essential` is: where a clone of the project has no `.env`, the first `bin/semitexa` command makes it from `.env.essential`.
 
 MySQL instead of SQLite: set `DB_DRIVER=mysql` and the `DB_*` settings in `.env`. The site's code does not change; its data has to be copied over.
 
