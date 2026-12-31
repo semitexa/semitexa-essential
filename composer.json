@@ -1,0 +1,68 @@
+{
+    "name": "semitexa/essential",
+    "description": "Semitexa Essential - the light project skeleton for small sites: PHP, SQLite and Redis, server-rendered pages, and nothing a page does not need",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/",
+            "App\\Registry\\": "src/registry/"
+        },
+        "exclude-from-classmap": [
+            "/src/modules/"
+        ]
+    },
+    "require": {
+        "php": "^8.4",
+        "semitexa/core": "2026.12.31.0130",
+        "semitexa/orm": "2026.12.31.0130",
+        "semitexa/ssr": "2026.12.30.0435",
+        "semitexa/theme": "2026.12.22.1750",
+        "semitexa/locale": "2026.12.31.0130",
+        "semitexa/tenancy": "2026.12.30.0435",
+        "semitexa/scheduler": "2026.12.22.1750",
+        "semitexa/platform-settings": "2026.12.31.0130",
+        "semitexa/update": "2026.12.30.0435",
+        "semitexa/installer": "2026.12.31.0130"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "2.1.40",
+        "phpunit/phpunit": "^10.5",
+        "semitexa/testing": "2026.12.31.0130"
+    },
+    "suggest": {
+        "semitexa/cms": "An admin where the site's owner edits the pages (brings semitexa/os, semitexa/platform-ui and semitexa/media)",
+        "semitexa/media": "Uploads and resized pictures (needs ext-imagick; brings semitexa/storage)",
+        "semitexa/rbac": "Pages that need a signed-in visitor (brings semitexa/auth and semitexa/authorization, which does not start without it)",
+        "semitexa/llm": "Calls to a language model from the site (brings assistant, cache and prompt)",
+        "semitexa/dev": "For development: ai:verify, make:page and the other agent tools",
+        "semitexa/ultimate": "The full set. The packages are the same ones: a project grows by composer require, not by a rewrite"
+    },
+    "extra": {
+        "semitexa": {
+            "skeleton": "semitexa/essential"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "semitexa/core": true
+        }
+    },
+    "keywords": [
+        "semitexa",
+        "essential",
+        "project-skeleton",
+        "ssr",
+        "twig",
+        "sqlite",
+        "small-sites"
+    ],
+    "scripts": {
+        "phpstan": "./vendor/bin/phpstan analyse --memory-limit=1G",
+        "phpstan:strict": "./vendor/bin/phpstan analyse --memory-limit=1G -c phpstan-strict.neon"
+    },
+    "scripts-descriptions": {
+        "phpstan": "Analyse src/ at level max with Semitexa's architecture rules. Run it in the app container, where PHP is the runtime's: bin/semitexa sh -c 'composer phpstan'.",
+        "phpstan:strict": "The same analysis with reportUnmatchedIgnoredErrors. Fails when a phpstan-baseline.neon entry no longer matches a real error, which is what stops a baseline from becoming a place new errors land."
+    }
+}

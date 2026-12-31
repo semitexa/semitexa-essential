@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ locale()|default('en')|e('html_attr') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semitexa Essential</title>
+    <link rel="stylesheet" href="{{ asset('css/welcome.css', 'Welcome') }}">
+</head>
+<body>
+    <main>
+        <h1>Your site is running</h1>
+        <p>This page is the Welcome module in <code>src/modules/Welcome/</code>. Change it, or add a module of your own beside it.</p>
+        <p class="versions">PHP {{ phpVersion }}, SQLite, Redis</p>
+    </main>
+</body>
+</html>

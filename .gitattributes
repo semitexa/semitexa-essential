@@ -1,0 +1,7 @@
+# This repository's own files: a project made from the skeleton has a host and a policy we do not know.
+/.github export-ignore
+/SECURITY.md export-ignore
+# The capability catalog reads it from this repository; a project's src/ is its own.
+/src/Capabilities.php export-ignore
+# What the framework's own workspace checks this repository by.
+/config export-ignore
