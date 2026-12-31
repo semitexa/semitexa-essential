@@ -1,0 +1,10 @@
+{
+    "$schema": "semitexa://asset-manifest/v2",
+    "module": "Welcome",
+    "include": {
+        "css": ["css/**/*.css"]
+    },
+    "overrides": {
+        "css/welcome.css": { "scope": "page" }
+    }
+}

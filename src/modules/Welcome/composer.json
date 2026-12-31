@@ -1,0 +1,16 @@
+{
+    "name": "semitexa/welcome-starter",
+    "description": "Semitexa Essential starter page",
+    "type": "semitexa-module",
+    "autoload": {
+        "psr-4": {
+            "App\\Modules\\Welcome\\": "src/"
+        }
+    },
+    "extra": {
+        "semitexa-module": {
+            "name": "Welcome",
+            "template_alias": "project-layouts-Welcome"
+        }
+    }
+}
