@@ -35,9 +35,13 @@ var/ai-work/stack-events.ndjson
 # What the framework writes on its own, as in the installer scaffold: the
 # update lock, sitemaps, the project-graph sqlite and other stores, uploads.
 var/lock/*
+var/migrations/history/
 var/sitemap/*
 var/storage/*
 var/uploads/*
+# The site's data (DB_SQLITE_PATH), with the -wal and -shm files beside it:
+# never source, and a commit would publish it.
+var/database/
 # Hashed SSR templates and asset bundles (semitexa-ssr) are rebuilt by the
 # server on start: runtime output, never source.
 /public/assets/ssr/

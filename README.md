@@ -15,6 +15,8 @@ bin/semitexa server:start      # prints the address
 bin/semitexa orm:sync          # creates the tables in var/database/semitexa.sqlite
 ```
 
+`--essential` comes with the first release of this package. An older `install.sh` answers `Unknown option` and makes a project of the full set.
+
 `composer create-project` alone is not an install path: `bin/semitexa`, the Dockerfile and the compose files come from the installer.
 
 The page at `/` is the module `src/modules/Welcome/`. Change it, or put a module of your own beside it.
